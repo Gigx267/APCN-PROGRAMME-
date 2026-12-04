@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APCN · Association of Professional Chefs Nigeria</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ===== GLOBAL RESET & VARIABLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green: #1a7f4f;          /* deep Nigerian green */
+      --green-dark: #0f5a37;
+      --green-light: #d9f0e3;
+      --red: #c8102e;            /* vibrant red */
+      --red-dark: #a00d24;
+      --white: #ffffff;
+      --off-white: #f9fbf9;
+      --gray-light: #f0f3f0;
+      --text-dark: #1e2a2a;
+      --text-soft: #2d3e3e;
+      --shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--off-white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* ===== UTILITY ===== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      color: var(--green-dark);
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 70px;
+      height: 4px;
+      background: var(--red);
+      border-radius: 4px;
+    }
+
+    .section-subhead {
+      font-size: 1.2rem;
+      color: var(--text-soft);
+      margin-bottom: 2.5rem;
+      max-width: 800px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: 0 8px 16px -6px rgba(200, 16, 46, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 22px -8px rgba(200, 16, 46, 0.4);
+    }
+
+    .btn-outline-green {
+      background: transparent;
+      color: var(--green-dark);
+      border: 2px solid var(--green);
+    }
+
+    .btn-outline-green:hover {
+      background: var(--green);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* ===== HEADER / NAV ===== */
+    .navbar {
+      background-color: var(--white);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--green);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, var(--green) 0%, #2b9e6a 100%);
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.8rem;
+      box-shadow: 0 6px 12px rgba(26, 127, 79, 0.25);
+      border: 2px solid var(--red);
+    }
+
+    .logo-text {
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+      color: var(--green-dark);
+    }
+
+    .logo-text span {
+      color: var(--red);
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-soft);
+      display: block;
+      margin-top: -4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: color 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--red);
+    }
+
+    .nav-cta .btn {
+      padding: 10px 24px;
+      font-size: 0.9rem;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      padding: 70px 0 90px;
+      background: linear-gradient(145deg, var(--white) 0%, #f1f9f4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(26, 127, 79, 0.04) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(200, 16, 46, 0.03) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1 1 500px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 18px;
+      border-radius: 30px;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+      border-left: 4px solid var(--red);
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+
+    .hero-content h1 .green-highlight {
+      color: var(--green-dark);
+      border-bottom: 4px solid var(--red);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .hero-content p {
+      font-size: 1.15rem;
+      color: var(--text-soft);
+      margin-bottom: 36px;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      flex: 0 0 340px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .chef-emblem {
+      background: var(--white);
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.15);
+      border: 8px solid var(--green);
+      position: relative;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .chef-emblem::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 3px dashed var(--red);
+      opacity: 0.5;
+    }
+
+    .chef-emblem i {
+      font-size: 4.2rem;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .chef-emblem .emblem-text {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--green-dark);
+      letter-spacing: 1px;
+    }
+
+    .chef-emblem .emblem-small {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    /* ===== QUICK STATS ===== */
+    .stats-bar {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 24px;
+      margin-top: -40px;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 24px;
+      border-left: 8px solid var(--green);
+    }
+
+    .stat-item {
+      text-align: center;
+      flex: 1 1 150px;
+    }
+
+    .stat-number {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+
+    .stat-number span {
+      color: var(--red);
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+
+    /* ===== ABOUT / HISTORY ===== */
+    .section {
+      padding: 80px 0;
+    }
+
+    .about-grid {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 2 1 500px;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      color: var(--text-soft);
+      font-size: 1.05rem;
+    }
+
+    .about-highlight {
+      background: var(--green-light);
+      padding: 24px 28px;
+      border-radius: var(--radius);
+      border-left: 6px solid var(--red);
+      margin: 28px 0;
+      font-weight: 500;
+      color: var(--green-dark);
+    }
+
+    .about-highlight i {
+      color: var(--red);
+      margin-right: 10px;
+    }
+
+    .about-side {
+      flex: 1 1 280px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      border-top: 6px solid var(--red);
+      border-bottom: 6px solid var(--green);
+    }
+
+    .about-side h3 {
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .about-side ul {
+      list-style: none;
+    }
+
+    .about-side li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    .about-side li i {
+      color: var(--red);
+      margin-top: 4px;
+      width: 18px;
+    }
+
+    /* ===== MISSION/VISION CARDS ===== */
+    .mission-vision {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .mv-card {
+      flex: 1 1 280px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s;
+      border-bottom: 5px solid var(--green);
+    }
+
+    .mv-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .mv-card i {
+      font-size: 2.4rem;
+      color: var(--red);
+      margin-bottom: 20px;
+    }
+
+    .mv-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 14px;
+      color: var(--green-dark);
+    }
+
+    .mv-card p {
+      color: var(--text-soft);
+    }
+
+    /* ===== ACHIEVEMENTS ===== */
+    .achievements {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 48px 40px;
+      box-shadow: var(--shadow);
+      margin-top: 20px;
+    }
+
+    .achieve-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 32px;
+    }
+
+    .achieve-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .achieve-icon {
+      background: var(--green-light);
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green-dark);
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      border: 2px solid var(--red);
+    }
+
+    .achieve-item h4 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .achieve-item p {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    /* ===== INTERNATIONAL MILESTONE ===== */
+    .milestone {
+      background: linear-gradient(135deg, var(--green-dark) 0%, #1f6a45 100%);
+      border-radius: var(--radius);
+      padding: 48px 40px;
+      color: var(--white);
+      margin-top: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .milestone::after {
+      content: '🇳🇬';
+      position: absolute;
+      right: 20px;
+      bottom: 10px;
+      font-size: 8rem;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .milestone h3 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .milestone h3 i {
+      color: var(--red);
+    }
+
+    .milestone p {
+      max-width: 800px;
+      margin-bottom: 24px;
+      opacity: 0.95;
+    }
+
+    .delegation-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 32px;
+      list-style: none;
+      margin-top: 16px;
+    }
+
+    .delegation-list li {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 8px 22px;
+      border-radius: 40px;
+      font-weight: 500;
+      border-left: 4px solid var(--red);
+    }
+
+    /* ===== PRESIDENT NOTE ===== */
+    .president-note {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      margin-top: 40px;
+      box-shadow: var(--shadow);
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      align-items: center;
+      border-right: 8px solid var(--red);
+      border-left: 8px solid var(--green);
+    }
+
+    .president-note i.fa-user-tie {
+      font-size: 4rem;
+      color: var(--green-dark);
+    }
+
+    .president-text {
+      flex: 1;
+    }
+
+    .president-text h4 {
+      font-size: 1.5rem;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .president-text .title {
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .president-text p {
+      color: var(--text-soft);
+      font-style: italic;
+    }
+
+    /* ===== CONTACT & SECRETARIAT ===== */
+    .contact-section {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 48px;
+      margin-top: 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-grid {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .address-card {
+      flex: 1 1 280px;
+      background: var(--off-white);
+      padding: 28px;
+      border-radius: var(--radius);
+      border-top: 5px solid var(--green);
+    }
+
+    .address-card h4 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--green-dark);
+      margin-bottom: 16px;
+    }
+
+    .address-card i {
+      color: var(--red);
+      font-size: 1.4rem;
+    }
+
+    .address-card p {
+      color: var(--text-soft);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--text-dark);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 48px 0 24px;
+      margin-top: 80px;
+      border-top: 8px solid var(--green);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand {
+      flex: 2 1 300px;
+    }
+
+    .footer-brand .logo-text {
+      color: var(--white);
+    }
+
+    .footer-brand .logo-text span {
+      color: var(--red);
+    }
+
+    .footer-brand p {
+      margin-top: 16px;
+      max-width: 350px;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .footer-col h5 {
+      color: var(--white);
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-col h5::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 30px;
+      height: 3px;
+      background: var(--red);
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      transition: color 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--red);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .hero-visual {
+        flex: 0 0 100%;
+        margin-top: 30px;
+      }
+      .chef-emblem {
+        width: 220px;
+        height: 220px;
+      }
+      .chef-emblem i {
+        font-size: 3.2rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .navbar {
+        padding: 12px 0;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .milestone h3 {
+        font-size: 1.6rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 40px 0 60px;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .btn {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+      }
+      .achievements {
+        padding: 28px 20px;
+      }
+      .milestone {
+        padding: 32px 24px;
+      }
+      .president-note {
+        padding: 28px 24px;
+      }
+      .contact-section {
+        padding: 32px 24px;
+      }
+      .stats-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    /* ===== PREMIUM VISUAL SYSTEM ===== */
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap');
+
+    :root {
+      --green: #166b46;
+      --green-dark: #0a442e;
+      --green-light: #e8f2ec;
+      --red: #b71935;
+      --red-dark: #861126;
+      --off-white: #f7f8f5;
+      --text-dark: #14211b;
+      --text-soft: #556159;
+      --shadow: 0 18px 50px rgba(13, 52, 34, 0.08);
+      --radius: 20px;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(22, 107, 70, 0.055), transparent 18rem),
+        var(--off-white);
+    }
+
+    h1, h2, h3, h4, .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .container { max-width: 1240px; }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(22, 107, 70, 0.12);
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--green-dark);
+      box-shadow: 0 10px 24px rgba(10, 68, 46, 0.18);
+    }
+
+    .logo-text { font-size: 1.65rem; }
+    .nav-links a { letter-spacing: 0.01em; }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--green-dark);
+      box-shadow: 0 12px 28px rgba(10, 68, 46, 0.18);
+    }
+
+    .btn-primary:hover { background: var(--green); }
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(247, 248, 245, 0.98) 0%, rgba(247, 248, 245, 0.82) 58%, rgba(232, 242, 236, 0.72) 100%);
+    }
+
+    .hero::before {
+      width: 520px;
+      height: 520px;
+      right: -130px;
+      top: -100px;
+      background: radial-gradient(circle, rgba(22, 107, 70, 0.12) 0%, transparent 68%);
+    }
+
+    .hero-badge {
+      background: rgba(232, 242, 236, 0.9);
+      border: 1px solid rgba(22, 107, 70, 0.12);
+      border-left: 4px solid var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .hero-content h1 {
+      max-width: 760px;
+      font-size: clamp(3.25rem, 5.2vw, 5.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+    }
+
+    .hero-content h1 .green-highlight {
+      color: var(--green-dark);
+      border: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content h1 .green-highlight::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 12px;
+      background: rgba(183, 25, 53, 0.15);
+      z-index: -1;
+    }
+
+    .hero-content p {
+      max-width: 580px;
+      font-size: 1.12rem;
+      line-height: 1.8;
+    }
+
+    .chef-emblem {
+      width: 310px;
+      height: 310px;
+      border: 1px solid rgba(22, 107, 70, 0.14);
+      outline: 12px solid rgba(232, 242, 236, 0.8);
+      box-shadow: 0 35px 70px rgba(10, 68, 46, 0.16);
+    }
+
+    .chef-emblem::before { border: 1px solid var(--red); opacity: 0.28; }
+
+    .stats-bar {
+      margin-top: -48px;
+      padding: 34px 28px;
+      border: 1px solid rgba(22, 107, 70, 0.08);
+      border-left: 5px solid var(--green);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-number { font-family: 'Playfair Display', Georgia, serif; }
+
+    .section { padding: 100px 0; }
+
+    .section-title {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      letter-spacing: -0.03em;
+      color: var(--green-dark);
+    }
+
+    .section-title::after { width: 46px; height: 3px; }
+    .section-subhead { margin-top: 18px; }
+
+    .about-highlight,
+    .address-card,
+    .mv-card,
+    .achievements,
+    .president-note,
+    .contact-section {
+      border: 1px solid rgba(22, 107, 70, 0.09);
+      box-shadow: var(--shadow);
+    }
+
+    .mv-card { border-bottom: 0; position: relative; overflow: hidden; }
+    .mv-card::after {
+      content: '';
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      right: -45px;
+      bottom: -45px;
+      border-radius: 50%;
+      background: var(--green-light);
+    }
+
+    .achieve-icon {
+      border: 0;
+      border-radius: 50%;
+      background: var(--green-dark);
+      color: var(--white);
+    }
+
+    .milestone {
+      background: linear-gradient(135deg, #0a442e 0%, #176846 100%);
+      box-shadow: 0 24px 60px rgba(10, 68, 46, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .milestone h3 { font-family: 'Playfair Display', Georgia, serif; }
+
+    .president-note { border-left: 5px solid var(--green); border-right: 5px solid var(--red); }
+
+    .footer {
+      background: #101815;
+      border-top: 5px solid var(--green-dark);
+    }
+
+    .footer-col a, .footer-brand p { transition: 0.2s ease; }
+
+    .accent-line { height: 3px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-content { animation: premiumReveal 0.8s ease-out both; }
+      .hero-visual { animation: premiumReveal 0.9s 0.12s ease-out both; }
+      .mv-card, .achieve-item { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+      .mv-card:hover, .address-card:hover { transform: translateY(-7px); box-shadow: 0 24px 55px rgba(13, 52, 34, 0.12); }
+      @keyframes premiumReveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    }
+
+    @media (max-width: 900px) {
+      .hero { min-height: auto; }
+      .hero-content h1 { font-size: 3.2rem; }
+      .section { padding: 72px 0; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding-inline: 18px; }
+      .logo-sub { max-width: 210px; }
+      .hero-content h1 { font-size: 2.55rem; }
+      .hero-content p { font-size: 1rem; }
+      .hero-buttons .btn { width: 100%; }
+      .chef-emblem { width: 240px; height: 240px; }
+      .stats-bar { margin-top: -24px; }
+      .section { padding: 60px 0; }
+      .section-title { font-size: 2.15rem; }
+    }
+
+    /* green white red accent line */
+    .accent-line {
+      display: flex;
+      height: 4px;
+      width: 100%;
+      margin: 0;
+    }
+
+    .accent-line span {
+      flex: 1;
+    }
+
+    .accent-line .green {
+      background: var(--green);
+    }
+
+    .accent-line .white {
+      background: var(--white);
+    }
+
+    .accent-line .red {
+      background: var(--red);
+    }
+
+    /* ===== APCN PREMIUM REDESIGN ===== */
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap');
+
+    :root {
+      --green: #00804c;
+      --green-dark: #001f3f;
+      --green-light: #dbe64c;
+      --red: #dbe64c;
+      --red-dark: #b9c63b;
+      --off-white: #f6f7ed;
+      --gray-light: #001f3f;
+      --text-dark: #001f3f;
+      --text-soft: #c8d0d4;
+      --shadow: 0 18px 50px rgba(0, 31, 63, 0.22);
+      --radius: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #001f3f;
+      color: #f6f7ed;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .section-title, .stat-number {
+      font-family: 'Outfit', 'DM Sans', sans-serif;
+    }
+
+    ::selection { background: #dbe64c; color: #001f3f; }
+
+    .navbar {
+      background: rgba(0, 31, 63, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .logo-icon {
+      background: #dbe64c;
+      color: #001f3f;
+      border: 0;
+      box-shadow: 0 10px 28px rgba(219, 230, 76, 0.16);
+    }
+
+    .logo-text { color: #f6f7ed; }
+    .logo-text span { color: #dbe64c; }
+    .logo-sub { color: #c8d0d4; }
+
+    .nav-links a { color: #c8d0d4; }
+    .nav-links a:hover,
+    .nav-links a.active { color: #dbe64c; }
+
+    .btn-primary {
+      background: #dbe64c;
+      color: #001f3f;
+      box-shadow: 0 12px 32px rgba(219, 230, 76, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: #74c365;
+      color: #001f3f;
+      box-shadow: 0 14px 36px rgba(116, 195, 101, 0.24);
+    }
+
+    .btn-outline-green {
+      color: #f6f7ed;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: transparent;
+    }
+
+    .btn-outline-green:hover {
+      background: rgba(219, 230, 76, 0.08);
+      color: #dbe64c;
+      border-color: #dbe64c;
+    }
+
+    .hero {
+      min-height: 680px;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(0, 31, 63, 0.96) 0%, rgba(0, 31, 63, 0.86) 52%, rgba(0, 31, 63, 0.32) 100%),
+        url('./D1.png') center 42% / cover no-repeat;
+    }
+
+    .hero::before {
+      width: 500px;
+      height: 500px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(219, 230, 76, 0.13), transparent 65%);
+    }
+
+    .hero::after {
+      background: radial-gradient(circle, rgba(116, 195, 101, 0.12), transparent 68%);
+    }
+
+    .hero-badge {
+      background: rgba(219, 230, 76, 0.09);
+      color: #dbe64c;
+      border: 1px solid rgba(219, 230, 76, 0.22);
+      border-left: 4px solid #dbe64c;
+    }
+
+    .hero-content h1 {
+      color: #f6f7ed;
+      max-width: 760px;
+      font-size: clamp(3.25rem, 5.6vw, 5.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-content h1 .green-highlight {
+      color: #dbe64c;
+      border: 0;
+      padding: 0;
+    }
+
+    .hero-content h1 .green-highlight::after { display: none; }
+    .hero-content p { color: #c8d0d4; max-width: 610px; }
+
+    .hero-visual { flex-basis: 380px; }
+
+    .chef-emblem {
+      width: 330px;
+      height: 430px;
+      border-radius: 180px 180px 28px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      outline: 10px solid rgba(246, 247, 237, 0.08);
+      background:
+        linear-gradient(to top, rgba(0, 31, 63, 0.92) 0%, rgba(0, 31, 63, 0.05) 58%),
+        url('./D4.png') center 18% / cover no-repeat;
+      box-shadow: 0 35px 70px rgba(0, 0, 0, 0.38);
+      justify-content: flex-end;
+      padding-bottom: 28px;
+    }
+
+    .chef-emblem::before { inset: 12px; border: 1px solid rgba(219, 230, 76, 0.38); border-radius: 170px 170px 22px 22px; }
+    .chef-emblem i { display: none; }
+    .chef-emblem .emblem-text { color: #f6f7ed; font-size: 1.55rem; }
+    .chef-emblem .emblem-small { color: #dbe64c; }
+
+    .stats-bar {
+      background: rgba(0, 38, 77, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-left: 5px solid #dbe64c;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      margin-top: -48px;
+    }
+
+    .stat-number { color: #dbe64c; }
+    .stat-number span { color: #74c365; }
+    .stat-label { color: #c8d0d4; }
+
+    .section { background: #001f3f; }
+
+    #achievements.section {
+      background:
+        linear-gradient(rgba(0, 31, 63, 0.96), rgba(0, 31, 63, 0.96)),
+        url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1800&q=80') center / cover fixed;
+    }
+
+    .section-title { color: #f6f7ed; }
+    .section-title::after { background: #dbe64c; }
+    .section-subhead { color: #c8d0d4; }
+
+    .about-text p { color: #c8d0d4; }
+
+    .about-highlight {
+      background: rgba(219, 230, 76, 0.08);
+      color: #dbe64c;
+      border: 1px solid rgba(219, 230, 76, 0.18);
+      border-left: 5px solid #dbe64c;
+      backdrop-filter: blur(8px);
+    }
+
+    .about-highlight i { color: #dbe64c; }
+
+    .about-side,
+    .mv-card,
+    .achievements,
+    .president-note,
+    .contact-section,
+    .address-card {
+      background: rgba(0, 38, 77, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(10px);
+    }
+
+    .about-side { border-top: 4px solid #dbe64c; border-bottom: 4px solid #74c365; }
+    .about-side h3, .mv-card h3, .president-text h4 { color: #f6f7ed; }
+    .about-side li { color: #c8d0d4; }
+    .about-side li i { color: #dbe64c; }
+
+    .mv-card { border-bottom: 0; }
+    .mv-card i { color: #dbe64c; }
+    .mv-card p { color: #c8d0d4; }
+    .mv-card::after { background: rgba(219, 230, 76, 0.07); }
+
+    .achieve-item h4 { color: #f6f7ed; }
+    .achieve-item p { color: #c8d0d4; }
+
+    .achieve-icon {
+      background: #dbe64c;
+      color: #001f3f;
+      border: 0;
+      border-radius: 50%;
+    }
+
+    .milestone {
+      background:
+        linear-gradient(105deg, rgba(0, 31, 63, 0.94), rgba(0, 128, 76, 0.72)),
+        url('https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1600&q=85') center / cover;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .milestone h3 i { color: #dbe64c; }
+
+    .delegation-list li {
+      background: rgba(0, 31, 63, 0.62);
+      border-left: 4px solid #dbe64c;
+      backdrop-filter: blur(8px);
+    }
+
+    .president-note { border-left: 5px solid #dbe64c; border-right: 5px solid #74c365; }
+    .president-note i.fa-user-tie { color: #dbe64c; }
+    .president-text .title { color: #dbe64c; }
+    .president-text p { color: #c8d0d4; }
+
+    .address-card { background: rgba(0, 31, 63, 0.62); }
+    .address-card h4 { color: #f6f7ed; }
+    .address-card i { color: #dbe64c; }
+    .address-card p { color: #c8d0d4; }
+
+    .footer {
+      background: #00152b;
+      border-top: 5px solid #00804c;
+    }
+
+    .footer-brand p { color: #c8d0d4; }
+    .footer-col h5 { color: #f6f7ed; }
+    .footer-col h5::after { background: #dbe64c; }
+    .footer-col a { color: #c8d0d4; }
+    .footer-col a:hover { color: #dbe64c; }
+
+    .accent-line .green { background: #00804c; }
+    .accent-line .white { background: #f6f7ed; }
+    .accent-line .red { background: #dbe64c; }
+
+    @media (max-width: 900px) {
+      .hero { min-height: auto; }
+      .hero-content h1 { font-size: 3.35rem; }
+      .nav-links { display: none; }
+      .nav-cta { margin-left: auto; }
+      .chef-emblem { width: 300px; height: 390px; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding-inline: 18px; }
+      .navbar .nav-container { min-height: 68px; }
+      .logo-sub { max-width: 180px; }
+      .nav-cta .btn { padding: 10px 16px; }
+      .hero { background-position: 62% center; }
+      .hero-content h1 { font-size: 2.55rem; }
+      .hero-content p { font-size: 1rem; }
+      .hero-visual { flex-basis: 100%; }
+      .chef-emblem { width: 255px; height: 330px; }
+      .stats-bar { margin-top: -18px; }
+      .section { padding: 68px 0; }
+      .section-title { font-size: 2.15rem; }
+      .contact-grid { gap: 20px; }
+      .president-note i.fa-user-tie { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i class="fas fa-utensils"></i>
+        </div>
+        <div>
+          <div class="logo-text">APCN<span>.</span></div>
+          <span class="logo-sub">Association of Professional Chefs Nigeria</span>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#history">Our History</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#international">International</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-primary">Join APCN</a>
+      </div>
+    </div>
+    <div class="accent-line">
+      <span class="green"></span>
+      <span class="white"></span>
+      <span class="red"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge">
+            <i class="fas fa-flag" style="color: var(--red); margin-right: 8px;"></i> Established 2011 · CAC Registered 2012
+          </span>
+          <h1>
+            Elevating <span class="green-highlight">Nigerian Chefs</span> to Global Standards
+          </h1>
+          <p>
+            The Association of Professional Chefs Nigeria (APCN) is the national body dedicated to professional excellence,
+            culinary education, and the promotion of Nigeria's rich food heritage.
+          </p>
+          <div class="hero-buttons">
+            <a href="#history" class="btn btn-primary">Our Journey</a>
+            <a href="#contact" class="btn btn-outline-green">Find a Chapter</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="chef-emblem">
+            <i class="fas fa-hat-chef"></i>
+            <div class="emblem-text">APCN</div>
+            <div class="emblem-small">Since 2011</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STATS BAR ===== -->
+    <div class="container">
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-number">2011</div>
+          <div class="stat-label">Founded</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">36<span>+</span></div>
+          <div class="stat-label">States Represented</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">2015</div>
+          <div class="stat-label">First Int'l Delegation</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100<span>+</span></div>
+          <div class="stat-label">Professional Chefs</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT / HISTORY ===== -->
+    <section id="history" class="section">
+      <div class="container">
+        <h2 class="section-title">Our History &amp; Mission</h2>
+        <p class="section-subhead">Born out of a genuine desire to reposition the Nigerian chef.</p>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              The Association of Professional Chefs Nigeria (APCN) was inaugurated on <strong>13th September 2011</strong>
+              and officially registered with the Corporate Affairs Commission (CAC) on <strong>12th June 2012</strong>.
+            </p>
+            <p>
+              At the time, Nigeria's hospitality industry depended heavily on expatriate Executive Chefs. There was a
+              significant gap in professional standards, industry recognition, and technical competence. Nigerian culinary
+              practitioners were often underrated, and the title of "chef" was unfamiliar to much of the public.
+            </p>
+            <div class="about-highlight">
+              <i class="fas fa-bullseye"></i>
+              <strong>Our mission:</strong> to set professional standards, empower Nigerian chefs, promote Nigeria's rich
+              culinary heritage, and unlock food tourism potential — restoring dignity, recognition, and pride to the
+              culinary profession.
+            </div>
+            <p>
+              The founder, <strong>Chef Paulinus Etim Okon</strong>, recognised that transformation would require continuous
+              training, mentorship, and international exposure. In September 2012, the Association organised its first-ever
+              national gathering at Jorany Hotel, Calabar, laying the foundation for a stronger national network.
+            </p>
+          </div>
+          <div class="about-side">
+            <h3><i class="fas fa-calendar-check" style="color: var(--red);"></i> Milestones</h3>
+            <ul>
+              <li><i class="fas fa-circle-check"></i> <span><strong>2011:</strong> Association inaugurated</span></li>
+              <li><i class="fas fa-circle-check"></i> <span><strong>2012:</strong> CAC registration &amp; first national gathering (Calabar)</span></li>
+              <li><i class="fas fa-circle-check"></i> <span><strong>2015:</strong> First international representation (South Africa)</span></li>
+              <li><i class="fas fa-circle-check"></i> <span><strong>Today:</strong> Strong national network &amp; growing global ties</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Vision & Mission cards -->
+        <div class="mission-vision">
+          <div class="mv-card">
+            <i class="fas fa-eye"></i>
+            <h3>Vision</h3>
+            <p>A united, globally competitive Nigerian culinary profession that celebrates our indigenous cuisine and sets
+              the benchmark for excellence in Africa.</p>
+          </div>
+          <div class="mv-card">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>Mission</h3>
+            <p>To professionalise the culinary industry through training, advocacy, and international exposure, while
+              restoring pride and recognition to Nigerian chefs.</p>
+          </div>
+          <div class="mv-card">
+            <i class="fas fa-seedling"></i>
+            <h3>Values</h3>
+            <p>Professionalism · Unity · Excellence · Integrity · Cultural pride · Global recognition of Nigerian talent.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ACHIEVEMENTS ===== -->
+    <section id="achievements" class="section" style="background: var(--gray-light);">
+      <div class="container">
+        <h2 class="section-title">Major Achievements</h2>
+        <p class="section-subhead">Repositioning the culinary profession, one milestone at a time.</p>
+
+        <div class="achievements">
+          <div class="achieve-grid">
+            <div class="achieve-item">
+              <div class="achieve-icon"><i class="fas fa-user-tie"></i></div>
+              <div>
+                <h4>Professional Repositioning</h4>
+                <p>Changing perceptions of Nigerian chefs — promoting identity, dignity and pride.</p>
+              </div>
+            </div>
+            <div class="achieve-item">
+              <div class="achieve-icon"><i class="fas fa-tshirt"></i></div>
+              <div>
+                <h4>Chef Uniforms</h4>
+                <p>Championed adoption of globally recognised chef uniforms and professional kitchen dress standards.</p>
+              </div>
+            </div>
+            <div class="achieve-item">
+              <div class="achieve-icon"><i class="fas fa-graduation-cap"></i></div>
+              <div>
+                <h4>Structured Culinary Education</h4>
+                <p>Advocated standardised training, moving beyond traditional catering schools to comprehensive culinary education.</p>
+              </div>
+            </div>
+            <div class="achieve-item">
+              <div class="achieve-icon"><i class="fas fa-globe-africa"></i></div>
+              <div>
+                <h4>International Exposure</h4>
+                <p>Opened doors for Nigerian chefs to interact with the global culinary community and embrace best practices.</p>
+              </div>
+            </div>
+            <div class="achieve-item">
+              <div class="achieve-icon"><i class="fas fa-handshake"></i></div>
+              <div>
+                <h4>National Unity &amp; Networking</h4>
+                <p>Created platforms for culinary practitioners across regions to connect and collaborate.</p>
+              </div>
+            </div>
+            <div class="achieve-item">
+              <div class="achieve-icon"><i class="fas fa-building"></i></div>
+              <div>
+                <h4>Government &amp; Industry Collaboration</h4>
+                <p>Engaged with government institutions and private-sector stakeholders to develop the hospitality sector.</p>
+              </div>
+            </div>
+            <div class="achieve-item">
+              <div class="achieve-icon"><i class="fas fa-utensils"></i></div>
+              <div>
+                <h4>Promotion of Indigenous Cuisine</h4>
+                <p>Showcased Nigeria's diverse dishes, ingredients and culinary heritage at festivals and exhibitions.</p>
+              </div>
+            </div>
+            <div class="achieve-item">
+              <div class="achieve-icon"><i class="fas fa-children"></i></div>
+              <div>
+                <h4>Youth Development</h4>
+                <p>Encouraged young practitioners through mentorship, competitions and career development.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- International milestone -->
+        <div id="international" class="milestone">
+          <h3><i class="fas fa-plane"></i> Breaking International Barriers: South Africa 2015</h3>
+          <p>
+            In August 2015, a pioneering five-member delegation travelled under the APCN platform to the HAAPI Festival in
+            South Africa — the first official international culinary representation for Nigerian chefs.
+          </p>
+          <ul class="delegation-list">
+            <li>Chef Paulinus Okon (Team Leader)</li>
+            <li>Chef Shine Adeshina</li>
+            <li>Chef Bukie Jacob</li>
+            <li>Chef Levi Orhii</li>
+            <li>Chef Innocent Akpan</li>
+          </ul>
+          <p style="margin-top: 24px; font-size: 0.95rem; opacity: 0.9;">
+            This historic journey opened the door for subsequent generations to participate in international festivals and
+            build relationships with the global culinary community.
+          </p>
+        </div>
+
+        <!-- President note -->
+        <div class="president-note">
+          <i class="fas fa-user-tie"></i>
+          <div class="president-text">
+            <h4>Dr Eric Mekwuye</h4>
+            <span class="title">National President, APCN</span>
+            <p>
+              "The journey continues. We are committed to strengthening culinary education, expanding international
+              partnerships, and creating more opportunities for Nigerian chefs within and outside the country. Together,
+              we will take Nigerian cuisine to the world."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT & SECRETARIAT ===== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Contact &amp; Secretariat</h2>
+        <p class="section-subhead">Reach out to the national secretariat or our Abuja liaison office.</p>
+
+        <div class="contact-section">
+          <div class="contact-grid">
+            <div class="address-card">
+              <h4><i class="fas fa-building"></i> National Secretariat</h4>
+              <p>
+                Association of Professional Chefs Nigeria (APCN)<br>
+                C/O Hospitality Business School<br>
+                74 Olowora Street, Omole Phase 2, Berger,<br>
+                Lagos State, Nigeria.
+              </p>
+            </div>
+            <div class="address-card">
+              <h4><i class="fas fa-location-dot"></i> Abuja Liaison Office</h4>
+              <p>
+                C/O Royal Cep Culinary and Hospitality Academy<br>
+                NTDA Food Court, Old Federal Secretariat,<br>
+                Area One, Abuja.
+              </p>
+            </div>
+            <div class="address-card">
+              <h4><i class="fas fa-envelope"></i> Get in Touch</h4>
+              <p>
+                <i class="fas fa-phone" style="color: var(--green);"></i> +234 (0) 800 000 0000<br>
+                <i class="fas fa-envelope" style="color: var(--green);"></i> info@apcn.org.ng<br>
+                <i class="fas fa-globe" style="color: var(--green);"></i> www.apcn.org.ng
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-text">APCN<span>.</span></div>
+          <p>
+            Association of Professional Chefs Nigeria — promoting professionalism, unity, excellence, and the global
+            recognition of Nigerian culinary talent.
+          </p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>Quick Links</h5>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="#history">Our History</a></li>
+              <li><a href="#achievements">Achievements</a></li>
+              <li><a href="#international">International</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Resources</h5>
+            <ul>
+              <li><a href="#">Membership</a></li>
+              <li><a href="#">Training &amp; Certification</a></li>
+              <li><a href="#">Events</a></li>
+              <li><a href="#">Career Hub</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Connect</h5>
+            <ul>
+              <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+              <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+              <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+              <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 Association of Professional Chefs Nigeria (APCN). All rights reserved.</span>
+        <span>Privacy Policy · Terms of Use</span>
+      </div>
+    </div>
+    <div class="accent-line" style="margin-top: 20px;">
+      <span class="green"></span>
+      <span class="white"></span>
+      <span class="red"></span>
+    </div>
+  </footer>
+</body>
+</html>
